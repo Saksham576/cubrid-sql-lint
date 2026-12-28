@@ -38,3 +38,19 @@ Executed checks only. Targets without an entry are unverified.
 f3bd6ad231b95115f5ed3180abb791afcce120a648b4dff7838bc8b3f5e9cb9b  cubrid-sql-lint-0.1.0-x86_64-pc-windows-msvc.zip
 a764c3aefd02ea41515be795a9dac2436070f6f373a4ffe412f530cc0d6c863c  cubrid-sql-lint-0.1.0-aarch64-pc-windows-msvc.zip
 ```
+
+### 2026-12-25, all six targets, CI, with the corrected PATH check
+
+- Workflow run [51401078531](https://github.com/cubrid-lab/cubrid-sql-lint/actions/runs/51401078531) of `Qualify binaries` for commit `1804a48` (built from its merge with `main`). Every build, checksum verification and `scripts/qualify.sh` run passed.
+- The macOS and Windows jobs dropped every PATH directory that holds `cargo`, `rustc` or `rustup`, and ran with `QUALIFY_REQUIRE_NO_RUST=1`, which exits 1 if either compiler tool is still found. This is the first run that shows `x86_64-apple-darwin` working without Rust on PATH.
+- Unchanged limits: Rust stays on the macOS and Windows runner disks, the network was not disabled there, and nobody has launched a downloaded archive under Gatekeeper.
+- Checksums from that run:
+
+```text
+11c478287e81fbb1c337be4939ceaa560f3cdb5eea32956176fcd7583c6b2d61  cubrid-sql-lint-0.1.0-x86_64-unknown-linux-gnu.tar.gz
+3f4809e774bb5963cdd009e83fe98c50713f2735ee421aa034d22ea4c797c845  cubrid-sql-lint-0.1.0-aarch64-unknown-linux-gnu.tar.gz
+4719008d1cfc6a4cb8e03b5311e25e2c8ef64694e6d8bfb3d1f3fea71cdfd266  cubrid-sql-lint-0.1.0-x86_64-apple-darwin.tar.gz
+1a56996308d3ef1cd83a75d0a126f5c53ce2b5406afb06998805792db0576fc5  cubrid-sql-lint-0.1.0-aarch64-apple-darwin.tar.gz
+31426febd9c46ca6170842c03e94265fff996900b9d2bd542fff54833e4759cb  cubrid-sql-lint-0.1.0-x86_64-pc-windows-msvc.zip
+771db624a7fbe2bea0db36549664bf3b65f2ed529ac1ff406b95f2dc279be968  cubrid-sql-lint-0.1.0-aarch64-pc-windows-msvc.zip
+```
