@@ -43,7 +43,7 @@ a764c3aefd02ea41515be795a9dac2436070f6f373a4ffe412f530cc0d6c863c  cubrid-sql-lin
 
 - Workflow run [51401078531](https://github.com/cubrid-lab/cubrid-sql-lint/actions/runs/51401078531) of `Qualify binaries` for commit `1804a48` (built from its merge with `main`). Every build, checksum verification and `scripts/qualify.sh` run passed.
 - The macOS and Windows jobs dropped every PATH directory that holds `cargo`, `rustc` or `rustup`, and ran with `QUALIFY_REQUIRE_NO_RUST=1`, which exits 1 if either compiler tool is still found. This is the first run that shows `x86_64-apple-darwin` working without Rust on PATH.
-- Unchanged limits: Rust stays on the macOS and Windows runner disks, the network was not disabled there, and nobody has launched a downloaded archive under Gatekeeper.
+- Unchanged limits: Rust stays on the macOS and Windows runner disks, the network was not disabled there, and nobody has launched a downloaded archive under Gatekeeper. The Windows runners have Visual Studio, the DLLs that the executables need were not recorded, and no run used a Windows host without the Visual C++ runtime.
 - Checksums from that run:
 
 ```text
