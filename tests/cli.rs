@@ -97,7 +97,10 @@ fn current_directory_paths_have_no_leading_dot_slash() {
         assert_eq!(code(&out), 1, "{}", stderr(&out));
         assert_eq!(paths(&json(&out)), ["q/a.sql"], "root {root}");
     }
-    let out = run(&t.0, &["check", "--no-config", "--format", "json", "./q/a.sql"]);
+    let out = run(
+        &t.0,
+        &["check", "--no-config", "--format", "json", "./q/a.sql"],
+    );
     assert_eq!(code(&out), 1, "{}", stderr(&out));
     assert_eq!(paths(&json(&out)), ["q/a.sql"]);
     // The same file reached by traversal and by name in one invocation is
