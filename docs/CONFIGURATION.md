@@ -32,7 +32,7 @@ CSL2001 = "off"
 
 ## Errors
 
-An unknown key, an unknown rule identifier, a rule that is named twice or an invalid value stops the run before any file is analyzed. The message names the file, the one-based line and column, and what to write instead:
+An unknown key, an unknown rule identifier, a rule in two spellings or an invalid value stops the run before any file is analyzed. The message names the file, the one-based line and column, and what to write instead:
 
 ```text
 cubrid-sql-lint.toml:3:1: unknown rule `CSL9999`; known rules: CSL1001, CSL2001
